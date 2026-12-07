@@ -44,9 +44,8 @@ public class CosmeticFeatureRenderer extends FeatureRenderer<PlayerEntityRenderS
 			matrices.push();
 			model.body.applyTransform(matrices);
 			matrices.translate(0.0F, 0.0F, 0.125F);
-			matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(6.0F + state.capeLean / 2.0F + state.capeFlap));
-			matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(state.capeLean2 / 2.0F));
-			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F - state.capeLean2 / 2.0F));
+	        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(6.0F + 30.0F * Math.min(1.0F, limbDistance)));
+			matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(180.0F));
 			submit(queue, CosmeticModels.CAPE, matrices, CosmeticLayers.get("cape", loadout.cape()), light);
 			matrices.pop();
 		}
